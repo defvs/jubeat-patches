@@ -1,0 +1,411 @@
+[
+    {
+        "gameCode": "L44",
+        "version": "2025-02-05",
+        "lastUpdated": "2026-12-23 12:37:14",
+        "source": "https://patcher.573.moe/ + https://defvs.github.io/jubeat-patches/"
+    },
+    {
+        "name": "Skip Tutorial",
+        "description": "Skips the tutorial.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 896575,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "0F85",
+                "dataEnabled": "90E9"
+            }
+        ]
+    },
+    {
+        "name": "Skip Online Matching",
+        "description": "Skips online matching when starting a song.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 880415,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "0F84",
+                "dataEnabled": "90E9"
+            }
+        ]
+    },
+    {
+        "name": "Skip Category Select",
+        "description": "Skips category select.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 804667,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "04",
+                "dataEnabled": "07"
+            }
+        ]
+    },
+    {
+        "name": "Song Select Timer Freeze",
+        "description": "Freezes the song select timer.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 803759,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "75",
+                "dataEnabled": "EB"
+            }
+        ]
+    },
+    {
+        "name": "Song Result Timer Freeze",
+        "description": "Freezes the song result timer. It'll still go down to 0 but then stop.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 703707,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "75",
+                "dataEnabled": "EB"
+            }
+        ]
+    },
+    {
+        "name": "Force Unlock All Markers",
+        "description": "Force unlocks all markers.",
+        "caution": "If possible, do this server-side instead of patching.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 1517308,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "75",
+                "dataEnabled": "EB"
+            },
+            {
+                "offset": 1824272,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "75",
+                "dataEnabled": "EB"
+            },
+            {
+                "offset": 1825018,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "0FB745B0",
+                "dataEnabled": "31C09090"
+            }
+        ]
+    },
+    {
+        "name": "Force Unlock All Backgrounds",
+        "description": "Force unlocks all backgrounds.",
+        "caution": "If possible, do this server-side instead of patching.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 1327982,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "75",
+                "dataEnabled": "EB"
+            },
+            {
+                "offset": 1328731,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "0FB745B0",
+                "dataEnabled": "31C09090"
+            },
+            {
+                "offset": 1517487,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "75",
+                "dataEnabled": "EB"
+            }
+        ]
+    },
+    {
+        "name": "Force Enable Expert Option",
+        "description": "Force enables the expert option.",
+        "caution": "If possible, do this server-side instead of patching.",
+        "gameCode": "L44",
+        "type": "memory",
+        "patches": [
+            {
+                "offset": 918112,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "558BEC",
+                "dataEnabled": "B001C3"
+            }
+        ]
+    },
+    {
+        "name": "Force Default Marker For Guest Play",
+        "description": "Force sets the default marker for guest play.",
+        "caution": "If possible use a network and card-in instead of playing as a guest and using this.",
+        "gameCode": "L44",
+        "type": "union",
+        "patches": [
+            {
+                "name": "Default",
+                "patch": {
+                    "offset": 381495,
+                    "dllName": "jubeat.dll",
+                    "data": "31"
+                }
+            },
+            {
+                "name": "Festo",
+                "patch": {
+                    "offset": 381495,
+                    "dllName": "jubeat.dll",
+                    "data": "2E"
+                }
+            },
+            {
+                "name": "Qubell",
+                "patch": {
+                    "offset": 381495,
+                    "dllName": "jubeat.dll",
+                    "data": "28"
+                }
+            },
+            {
+                "name": "Shutter",
+                "patch": {
+                    "offset": 381495,
+                    "dllName": "jubeat.dll",
+                    "data": "04"
+                }
+            }
+        ]
+    },
+    {
+        "type": "group",
+        "id": "custom",
+        "name": "Custom",
+        "description": "Extra patches from https://defvs.github.io/jubeat-patches/",
+        "gameCode": "L44"
+    },
+    {
+        "name": "Always Bonus Tune",
+        "description": "Grants the Bonus Tune (extra song) every credit regardless of bonus tune points. Points spent on a Bonus Tune are floored at 0 instead of going negative.",
+        "gameCode": "L44",
+        "type": "memory",
+        "group": "custom",
+        "patches": [
+            {
+                "offset": 688678,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "7D",
+                "dataEnabled": "EB"
+            },
+            {
+                "offset": 630803,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "B8204E000081C118FCFFFF3BC80F4CC1",
+                "dataEnabled": "31C081E9E80300000F4FC19090909090"
+            }
+        ]
+    },
+    {
+        "name": "Quick Retry",
+        "description": "Hold the four corner panels for 2 seconds during a song to restart it. The aborted play is discarded (the credit's stage counter does not advance). Pair with 'Quick Retry: result screen corner' to also retry from the result screen.",
+        "caution": "Uses code caves (the end of .text and unused int3 padding between functions) and a flag byte in .shared.",
+        "gameCode": "L44",
+        "type": "memory",
+        "group": "custom",
+        "patches": [
+            {
+                "offset": 2362100,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "dataEnabled": "565789CEE8000000005F85F6742D6A016A02FF97C313000083C40839F0751C6A076A02FF97C313000083C40883E87883F8087307B801000000EB0231C05F5EC3505152E8000000005880B8C429141100744BC680C429141100C744241000008823E80E22EEFF8B885813000185C9790231C983F9057E05B90500000069C9F00000008D94087C4D040131C06689026689423C66894278668982B40000005A5958C3FF3424C744240400608A23505152E8000000005880B85829141100741AC744241000618A2383A04C63FA10008D8854D9DA00E8545CDEFF5A5958C384C0741E505152B9"
+            },
+            {
+                "offset": 2362332,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "000000000000000000000000000000000000000000000000000000",
+                "dataEnabled": "E813FFFFFF85C05A59587405E8B857E0FFE93E8CE5FFE96EAAE5FF"
+            },
+            {
+                "offset": 1191272,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+                "dataEnabled": "E8000000005A31C9898A6B130C11898A6F130C1166898A74130C11898A77130C11C3E8000000005880B871072611007505E9722B0A00C3"
+            },
+            {
+                "offset": 1380584,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+                "dataEnabled": "394424107D19505152B909900000E8F9F90E0085C05A5958740AE89E52EFFFE907C4F4FFE985C4F4FF"
+            },
+            {
+                "offset": 608627,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+                "dataEnabled": "FF3424C744240400008A23E9B1C11A00FF3424C744240400008C23E9A1C11A00"
+            },
+            {
+                "offset": 287653,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+                "dataEnabled": "50E80000000058C68055D133110158C389C6E8000000005880B844D1331100740681CE00800000C20800"
+            },
+            {
+                "offset": 635606,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "6800008A23",
+                "dataEnabled": "E89896FFFF"
+            },
+            {
+                "offset": 636531,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "6800008C23",
+                "dataEnabled": "E80B93FFFF"
+            },
+            {
+                "offset": 644361,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "394424100F8C83000000",
+                "dataEnabled": "E9DA3B0B009090909090"
+            },
+            {
+                "offset": 636509,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "84C00F85CBE1FFFF",
+                "dataEnabled": "E96E551A00909090"
+            },
+            {
+                "offset": 703671,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "8BF083C408",
+                "dataEnabled": "E8F9A6F9FF"
+            },
+            {
+                "offset": 671492,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "6800608A23",
+                "dataEnabled": "E88CCC1900"
+            },
+            {
+                "offset": 659348,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "E877491200",
+                "dataEnabled": "E8F11D0800"
+            }
+        ]
+    },
+    {
+        "name": "Quick Retry: result screen corner",
+        "description": "Corner to hold for 2 seconds on the song result screen to replay the same chart. Requires 'Quick Retry'. Panel 16 (bottom-right) is the result screen's skip button, so it is not offered.",
+        "gameCode": "L44",
+        "type": "union",
+        "group": "custom",
+        "patches": [
+            {
+                "name": "Off",
+                "patch": {
+                    "offset": 2362328,
+                    "dllName": "jubeat.dll",
+                    "data": "00000000"
+                }
+            },
+            {
+                "name": "Top-left (panel 1)",
+                "patch": {
+                    "offset": 2362328,
+                    "dllName": "jubeat.dll",
+                    "data": "01000000"
+                }
+            },
+            {
+                "name": "Top-right (panel 4)",
+                "patch": {
+                    "offset": 2362328,
+                    "dllName": "jubeat.dll",
+                    "data": "08000000"
+                }
+            },
+            {
+                "name": "Bottom-left (panel 13)",
+                "patch": {
+                    "offset": 2362328,
+                    "dllName": "jubeat.dll",
+                    "data": "00100000"
+                }
+            }
+        ]
+    },
+    {
+        "name": "Fixed PIN Pad",
+        "description": "The PIN entry pad always uses the phone layout (1 2 3 / 4 5 6 / 7 8 9, 0 at the bottom) instead of a scrambled one.",
+        "gameCode": "L44",
+        "type": "memory",
+        "group": "custom",
+        "patches": [
+            {
+                "offset": 1741397,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "8B430485C07950",
+                "dataEnabled": "B8FEFFFFFFEB50"
+            },
+            {
+                "offset": 2067976,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "83C003B90E00000099F7F9",
+                "dataEnabled": "BA01000000909090909090"
+            }
+        ]
+    },
+    {
+        "name": "Skip Information",
+        "description": "Skips the INFORMATION (news) screen shown after card entry at the start of a credit. Same path the game takes when there is no news to show.",
+        "gameCode": "L44",
+        "type": "memory",
+        "group": "custom",
+        "patches": [
+            {
+                "offset": 583034,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "0F848D010000",
+                "dataEnabled": "90E98D010000"
+            }
+        ]
+    },
+    {
+        "name": "Skip All Tune Result",
+        "description": "Skips the end-of-credit tabbed summary (ALL TUNE / GET ITEM / TOTAL REWARD / JUBILITY / ...). Scores are still saved; the game takes the same path it uses for guest play.",
+        "gameCode": "L44",
+        "type": "memory",
+        "group": "custom",
+        "patches": [
+            {
+                "offset": 1041146,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "0F8406020000",
+                "dataEnabled": "90E906020000"
+            }
+        ]
+    },
+    {
+        "name": "Skip Recommend (song preview grid)",
+        "description": "Skips the end-of-credit grid of recommended songs (tap to preview) shown before the Continue prompt. Same path the game takes when the cab is offline.",
+        "gameCode": "L44",
+        "type": "memory",
+        "group": "custom",
+        "patches": [
+            {
+                "offset": 1009512,
+                "dllName": "jubeat.dll",
+                "dataDisabled": "0F85DB000000",
+                "dataEnabled": "909090909090"
+            }
+        ]
+    }
+]
