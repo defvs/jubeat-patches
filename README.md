@@ -67,6 +67,8 @@ Force Enable Expert Option and Force Default Marker For Guest Play.
 **Install:** put `jbtiming.dll` next to `spice.exe`, then in spicecfg set *Inject DLL Hooks* to `jbtiming.dll` (or
 add `-k jbtiming.dll` to your launch line).
 
+Source: [hook/jbtiming.c](hook/jbtiming.c), built with mingw-w64 by [hook/build.sh](hook/build.sh).
+
 ## Credits
 
 Web patcher: [BemaniPatcher](https://github.com/mon/BemaniPatcher) by mon. Community patches:
